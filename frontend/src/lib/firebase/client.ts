@@ -1,6 +1,6 @@
 import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app'
 import { getAuth, type Auth } from 'firebase/auth'
-import { getFirestore, type Firestore } from 'firebase/firestore'
+import { initializeFirestore, type Firestore } from 'firebase/firestore'
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -41,7 +41,9 @@ function getServices(): Services {
 
   const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp()
   const auth = getAuth(app)
-  const db = getFirestore(app)
+  const db = initializeFirestore(app, {
+  experimentalForceLongPolling: true,
+  })
 
   _services = { app, auth, db }
   return _services
